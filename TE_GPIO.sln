@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.4.33205.214
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TE_GPIO", "TE_GPIO.csproj", "{971A2614-E2E7-4A4C-8556-8E05262538CF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Test_GPIO_Card", "Test_GPIO_Card\Test_GPIO_Card.csproj", "{16DE7BF3-1595-487F-938E-9BDD5081ABC3}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{971A2614-E2E7-4A4C-8556-8E05262538CF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{971A2614-E2E7-4A4C-8556-8E05262538CF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{971A2614-E2E7-4A4C-8556-8E05262538CF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{971A2614-E2E7-4A4C-8556-8E05262538CF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{16DE7BF3-1595-487F-938E-9BDD5081ABC3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{16DE7BF3-1595-487F-938E-9BDD5081ABC3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{16DE7BF3-1595-487F-938E-9BDD5081ABC3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{16DE7BF3-1595-487F-938E-9BDD5081ABC3}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {857ADBB7-72BE-4807-86A4-52B376292E17}
+	EndGlobalSection
+EndGlobal
