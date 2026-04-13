@@ -10,7 +10,6 @@ namespace TE_GPIO.Memory
     { 
         T Capacity { get; }
         T GetActualNumberOfBytesToWrite(T requiredWriteAddress, T requiredNumberOfBytes);
-        //bool IsMemoryLimitExceeded(T requiredWriteAddress, T requiredDataLength);
     }
 
     public class EEPROM_24LC64 : IMemory<ushort>

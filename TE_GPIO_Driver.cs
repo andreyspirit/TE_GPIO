@@ -42,10 +42,12 @@ namespace TE_GPIO
                 throw new TeGpioInitException(ex.Message, ex);
             }
         }
+
         public void Dispose()
         {
             communicationManager.CloseConnection();
         }
+
         public void SetDiscrete<TDIO>(TDIO signalName, bool enableSignal)
                where TDIO : Enum
         {
@@ -89,6 +91,7 @@ namespace TE_GPIO
                 //throw new ; //TODO
             }
         }
+
         public void WriteToMemory(MEMORY_I2C_SLAVE slaveID, ushort memoryWriteAddress, byte[] dataToWrite)
         {
             if (dataToWrite is null)
@@ -153,7 +156,9 @@ namespace TE_GPIO
             {
                 byte[] adr = BitConverter.GetBytes(addressOffset);
                 if (BitConverter.IsLittleEndian)
+                {
                     Array.Reverse(adr);
+                }
 
                 var writeCommand = BuildWriteI2cCommand(slaveAddress, adr);
                 byte len = (byte)Math.Min(actualBytesToRead, MAX_BYTES_READ);
@@ -269,6 +274,7 @@ namespace TE_GPIO
             CheckInternalRegisterI2CTO();
             DisableOutputSignals();
         }
+
         private byte[] ReadI2C(byte slaveAddress, byte bytesToRead)
         {
             byte[] result = new byte[bytesToRead];
@@ -365,6 +371,7 @@ namespace TE_GPIO
                 //throw new ; //TODO
             }
         }
+
         private byte[] CombineByteArrays(byte[] srcArray1, byte[] srcArray2)
         {
             int firstArrayNewLength = srcArray1.Length - 1;
@@ -379,6 +386,7 @@ namespace TE_GPIO
 
             return newArray;
         }
+
         private ushort UpdateActualDataLength(ushort memoryWriteAddress, ushort dataLenght)
         {
             ushort res = (ushort)(PAGE_BUFFER_SIZE - (memoryWriteAddress % PAGE_BUFFER_SIZE));
@@ -388,93 +396,3 @@ namespace TE_GPIO
         #endregion
     }
 }
-
-
-//private byte GetMaskMuxIO(MEMORY_I2C_MUX_CONTROL signal)
-//{
-//    byte mask;
-//    switch (signal)
-//    {
-//        case MEMORY_I2C_MUX_CONTROL.EN_Int_Master_1:
-//        case MEMORY_I2C_MUX_CONTROL.EN_Ext_Master_1:
-//            mask = (byte)~(MEMORY_I2C_MUX_CONTROL.EN_Int_Master_1 | MEMORY_I2C_MUX_CONTROL.EN_Ext_Master_1);
-//            break;
-//        case MEMORY_I2C_MUX_CONTROL.EN_Int_Master_2:
-//        case MEMORY_I2C_MUX_CONTROL.EN_Ext_Master_2:
-//            mask = (byte)~(MEMORY_I2C_MUX_CONTROL.EN_Int_Master_2 | MEMORY_I2C_MUX_CONTROL.EN_Ext_Master_2);
-//            break;
-//        case MEMORY_I2C_MUX_CONTROL.EN_Int_Master_3:
-//        case MEMORY_I2C_MUX_CONTROL.EN_Ext_Master_3:
-//            mask = (byte)~(MEMORY_I2C_MUX_CONTROL.EN_Int_Master_3 | MEMORY_I2C_MUX_CONTROL.EN_Ext_Master_3);
-//            break;
-//        case MEMORY_I2C_MUX_CONTROL.EN_Int_Master_4:
-//        case MEMORY_I2C_MUX_CONTROL.EN_Ext_Master_4:
-//            mask = (byte)~(MEMORY_I2C_MUX_CONTROL.EN_Int_Master_4 | MEMORY_I2C_MUX_CONTROL.EN_Ext_Master_4);
-//            break;
-//        default:
-//            mask = 0;
-//            break;
-//    }
-
-//    return mask;
-//}
-
-
-/// <summary>
-/// At power-up or hardware reset (SW1),
-/// The SC18IM700IPW will send two bytes to the host to indicate a start-up condition.
-/// These two bytes are 0x4F and 0x4B; 'OK' in ASCII code.
-/// </summary>
-/// <returns>true if 'OK' was received; otherwise, false.</returns>
-//public bool IndicateStartupCondition()
-//{
-//    if (communicationManager.IsOpen && communicationManager.BytesToRead >= 2)
-//    {
-//        byte[] result = new byte[communicationManager.BytesToRead];
-//        communicationManager.ReceiveMessage(result, 0, communicationManager.BytesToRead);
-//        string a = Encoding.ASCII.GetString(result);
-//        if (a.Contains("OK"))
-//        {
-//            return true;
-//        }
-//    }
-
-//    return false;
-//}
-
-//public void SetDiscrete<TDIO>(TDIO signalName, bool enableSignal)
-//        where TDIO : Enum
-//{
-//    var att = AttributeExtractorExtensions.GetActualEnumerationAttribute<TDIO, I2cSlaveAddressAttribute>();
-//    byte[] actualValue = ReadI2C(att.Address, 1);
-
-//    if (enableSignal)
-//    {
-//        WriteI2C(att.Address, (byte)(actualValue[0] & signalName.ToByte()));
-//    }
-//    else
-//    {
-//        WriteI2C(att.Address, (byte)(actualValue[0] | ~signalName.ToByte()));
-//    }
-//}
-
-//if (NeedToChangeDiscreteState(actualValue[0], signalName.ToByte(), enableSignal))
-//{
-//    byte dataToWrite = (byte)(actualValue[0] ^ signalName.ToByte());
-//    WriteI2C(att.Address, dataToWrite);
-//}
-
-//private bool NeedToChangeDiscreteState(byte actualDeviceState, byte desiredSignal, bool enableSignal)
-//{
-//    if (enableSignal && (actualDeviceState & desiredSignal) == 0)
-//    {
-//        return false;
-//    }
-
-//    if (!enableSignal && (actualDeviceState & desiredSignal) != 0)
-//    {
-//        return false;
-//    }
-
-//    return true;
-//}

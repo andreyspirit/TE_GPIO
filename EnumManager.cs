@@ -141,8 +141,6 @@ namespace TE_GPIO
         EN_Int_Master_3 = 32,
         EN_Ext_Master_4 = 64,
         EN_Int_Master_4 = 128,
-        //EN_Int_ALL = 0xAA,
-        //EN_Ext_ALL = 0x55
     }
 
     public enum MEMORY_I2C_SLAVE : byte
@@ -155,12 +153,6 @@ namespace TE_GPIO
         SLV_3,
         [I2cSlaveAddress(0x56)]
         SLV_4
-    }
-
-    internal enum ASDD 
-    { 
-        A,
-        B
     }
 
     public enum SC18IM_INTERNAL_REGISTERS : byte
